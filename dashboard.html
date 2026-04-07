@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Dashboard Tilápia</title>
+</head>
+
+<body style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; font-family: Arial;">
+    <div>
+        <canvas id="graficoLinha" style="width: 35dvw;"></canvas>
+    </div>
+    <div>
+        <canvas id="graficoColuna" style="width: 35dvw;"></canvas>
+    </div>
+    <div>
+        <canvas id="graficoUmidade" style="width: 35dvw;"></canvas>
+    </div>
+</body>
+
+<script>
+
+    let dias = ['27/03', '28/03', '29/03', '30/03', '31/03', '01/04', '02/04'];
+
+    let tempCont01 = [1.5, 0.8, 2.0, 1.1, -0.5, 1.3, 1.2];
+
+    let tempCont02 = [-4.2, -5.1, -6.3, -5.8, -4.9, -5.5, -5.8];
+
+    let minimas = [0.7, 0.0, 1.2, 0.3, 1.0, 0.5, 0.4];
+    let maximas = [2.0, 1.5, 2.5, 1.9, 0.2, 2.0, 1.9];
+
+    let umidadeCont01 = [72, 75, 70, 74, 78, 71, 73];
+    let umidadeCont02 = [68, 65, 70, 66, 62, 69, 67];
+    let umidadeIdeal = [75, 75, 75, 75, 75, 75, 75];
+
+    const ctxLinha = document.getElementById('graficoLinha');
+    
+    new Chart(ctxLinha, {
+        type: 'line',
+        data: {
+            labels: dias,
+            datasets: [
+                {
+                    label: 'CONT-01 Temp. (°C)',
+                    data: tempCont01,
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(31, 119, 180, 0.1)',
+                    borderColor: 'rgb(31, 119, 180)'
+                },
+                {
+                    label: 'CONT-02 Temp. (°C)',
+                    data: tempCont02,
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(243, 156, 18, 0.1)',
+                    borderColor: 'rgb(243, 156, 18)'
+                }
+            ]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        }
+    });
+    const ctxColuna = document.getElementById('graficoColuna');
+    
+    new Chart(ctxColuna, {
+        type: 'bar',
+        data: {
+            labels: dias,
+            datasets: [
+                {
+                    label: 'Mínima (°C)',
+                    data: minimas,
+                    borderWidth: 2,
+                    backgroundColor: 'rgba(52, 152, 219, 0.8)',
+                    borderColor: 'rgb(52, 152, 219)'
+                },
+                {
+                    label: 'Máxima (°C)',
+                    data: maximas,
+                    borderWidth: 2,
+                    backgroundColor: 'rgba(46, 204, 113, 0.8)',
+                    borderColor: 'rgb(46, 204, 113)'
+                }
+            ]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        }
+    });
+    const ctxUmidade = document.getElementById('graficoUmidade');
+    
+    new Chart(ctxUmidade, {
+        type: 'line',
+        data: {
+            labels: dias,
+            datasets: [
+                {
+                    label: 'CONT-01 Umidade (%)',
+                    data: umidadeCont01,
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    borderColor: 'rgb(54, 162, 235)'
+                },
+                {
+                    label: 'CONT-02 Umidade (%)',
+                    data: umidadeCont02,
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(255, 159, 64, 0.1)',
+                    borderColor: 'rgb(255, 159, 64)'
+                },
+                {
+                    label: 'Umidade Ideal (%)',
+                    data: umidadeIdeal,
+                    borderWidth: 2,
+                    borderDash: [5, 5],
+                    backgroundColor: 'rgba(75, 192, 192, 0)',
+                    borderColor: 'rgb(75, 192, 192)'
+                }
+            ]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    min: 55,
+                    max: 85
+                }
+            }
+        }
+    });
+</script>
+
+</html>
